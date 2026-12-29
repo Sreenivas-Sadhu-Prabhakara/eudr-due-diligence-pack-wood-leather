@@ -272,3 +272,35 @@ func TestNoVerdictWords(t *testing.T) {
 		t.Error("the pack must say it is not the due diligence statement")
 	}
 }
+
+// ---------- found in review ----------
+
+func TestMissingSpeciesBlocksThePack(t *testing.T) {
+	r, o := fullRegister(t)
+	in := goodLot()
+	in.ID, in.Species = 1, "  "
+	if _, err := r.SaveLot(in, today); err != nil {
+		t.Fatal(err)
+	}
+	a, _ := r.Assess(o.ID, today)
+	if a.Blocking != 1 || !hasFinding(a, Blocking, "species is not recorded") {
+		t.Fatalf("Art. 9(1)(a) asks for the species of wood; blocking %d, findings %+v", a.Blocking, a.Findings)
+	}
+	if _, err := r.Issue(o.ID, true, today, "2026-12-29T10:00:00Z"); err == nil {
+		t.Fatal("a pack with no species was issued")
+	}
+}
+
+func TestTransportPaperAfterHarvestIsNotCalledAPermit(t *testing.T) {
+	r, o := fullRegister(t)
+	in := goodLot()
+	in.ID = 1
+	in.Docs[2] = Doc{Area: "c", Title: "Transit pass", Issued: "2025-02-25", KeptAt: "file 1"} // harvest ended 2025-02-20
+	if _, err := r.SaveLot(in, today); err != nil {
+		t.Fatal(err)
+	}
+	a, _ := r.Assess(o.ID, today)
+	if !hasFinding(a, Open, "usual for a transport paper") || hasFinding(a, Open, "a harvesting permit dated after the felling") {
+		t.Fatalf("findings %+v", a.Findings)
+	}
+}

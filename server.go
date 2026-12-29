@@ -7,6 +7,7 @@ import (
 	"io"
 	"io/fs"
 	"mime"
+	"net"
 	"net/http"
 	"strconv"
 	"strings"
@@ -50,6 +51,15 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Cache-Control", "no-store")
+	// A page on another site that points its own name at this address (DNS rebinding) must not read or change the register.
+	host := r.Host
+	if name, _, err := net.SplitHostPort(host); err == nil {
+		host = name
+	}
+	if host != "localhost" && net.ParseIP(strings.Trim(host, "[]")) == nil {
+		writeError(w, http.StatusForbidden, errors.New("open this tool by its own address, such as http://127.0.0.1:8080"))
+		return
+	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		// A page in another tab can post a form here, but it cannot send JSON
 		// without a preflight this server never answers.

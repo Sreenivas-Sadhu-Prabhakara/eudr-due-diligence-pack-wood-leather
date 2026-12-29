@@ -45,7 +45,7 @@ func (h *harness) do(method, path, body string, out any) int {
 }
 
 const lotJSON = `{"code":"L-1","supplier":{"name":"Depot","address":"1 Road","email":"d@example.com","country":"IN"},
- "country":"IN","unit":"kg","qty":"1,000","harvestFrom":"2025-01-01","harvestTo":"2025-01-31",
+ "country":"IN","species":"Teak (Tectona grandis)","unit":"kg","qty":"1,000","harvestFrom":"2025-01-01","harvestTo":"2025-01-31",
  "plots":[{"name":"S-1","areaHa":"2","points":"12.971599, 77.594566"}],
  "docs":[{"area":"a","title":"Land record"},{"area":"b","title":"Env"},{"area":"c","title":"Felling permit"},{"area":"d","title":"NOC"},
  {"area":"e","title":"Wage register"},{"area":"f","title":"Policy"},{"area":"g","notApplicable":true,"title":"Private farm land, no community claim"},{"area":"h","title":"Invoice"}],
@@ -155,5 +155,22 @@ func TestUnknownFieldsRefused(t *testing.T) {
 	h := newHarness(t)
 	if code := h.do("PUT", "/api/lot", `{"code":"L-1","qtyMilli":5}`, nil); code != 400 {
 		t.Errorf("an unknown field must be refused, got %d", code)
+	}
+}
+
+func TestForeignHostIsRefused(t *testing.T) {
+	h := newHarness(t)
+	req, _ := http.NewRequest("GET", h.srv.URL+"/api/state", nil)
+	req.Host = "rebound.example:20691" // a page whose own name now points at this address
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusForbidden {
+		t.Fatalf("a request for another host name got %d, want 403", res.StatusCode)
+	}
+	if code := h.do("GET", "/api/state", "", nil); code != http.StatusOK {
+		t.Fatalf("the tool's own address got %d", code)
 	}
 }

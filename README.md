@@ -25,7 +25,7 @@ Exporters of wooden handicrafts, tableware, frames, boxes, ornaments and furnitu
 | Regulation (EU) 2023/1115, Art. 2(13): cut-off date 31 December 2020 | Asked as a self-assessment question. A "yes" blocks the pack. | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1115 (2026-12-29) |
 | 2023/1115, Art. 2(28): at least six decimal digits; polygons for plots over four hectares | Blocks a point short of six decimals, and a plot over 4 ha given as a point | same (2026-12-29) |
 | 2023/1115, Art. 2(40)(a)–(h): eight areas of relevant legislation | One legality row per area, or a "does not apply" row with a reason | same (2026-12-29) |
-| 2023/1115, Art. 9(1)(a)–(h): information to collect (description and trade name, net mass in kg, country of production, geolocation and production dates, supplier name, address and email, ...) | Each missing item is a blocking finding | same (2026-12-29) |
+| 2023/1115, Art. 9(1)(a)–(h): information to collect (description and trade name, for wood the common and full scientific name of the species, net mass in kg, country of production, geolocation and production dates, supplier name, address and email, ...) | Each item the tool records blocks the pack while missing. Point (g), that the wood is deforestation-free, is the exporter's own self-assessment answer; the tool cannot check it | same (2026-12-29) |
 | 2023/1115 Art. 38 as amended by Regulation (EU) 2025/2650: 30 Dec 2026 generally; 30 Jun 2027 for micro and small operators | Start date chosen from the buyer's size | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202502650 (2026-12-29); https://green-forum.ec.europa.eu/deforestation-regulation-implementation_en (2026-12-22) |
 | Products already under the EU Timber Regulation keep 30 Dec 2026 for micro and small operators; EUTR Annex lists 4414 00 and 9403 30, 9403 40, 9403 50 00, 9403 60, 9403 90 30 (wooden furniture) | Suggests the EUTR answer from the code. The buyer confirms it. | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32010R0995 (2026-12-29) |
 | Implementing Regulation (EU) 2025/1093: India and the Philippines low risk | Prints the class. Any other country reads "not in this tool's data". | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202501093 (2026-12-22, via the catalogue's law check) |
@@ -42,7 +42,7 @@ go build
 go test ./...
 ```
 
-**Who can read the data.** One JSON file at the `-data` path, mode 0600, so only your own user account (and the machine's administrator) can read it. It holds supplier names, emails and postal addresses, and plot locations. The tool makes no outbound network call. Downloaded files are named by pack reference only (`SIP-0002-v1.json`, `SIP-0002-v1-plots.geojson`). An empty, cut-off or foreign data file is refused at start-up rather than opened as an empty register.
+**Who can read the data.** One JSON file at the `-data` path, mode 0600, so only your own user account (and the machine's administrator) can read it. It holds supplier names, emails and postal addresses, and plot locations. The tool makes no outbound network call. Downloaded files are named by pack reference only (`SIP-0002-v1.json`, `SIP-0002-v1-plots.geojson`). An empty, cut-off or foreign data file (one this tool did not write) is refused at start-up rather than opened as an empty register.
 
 ## Scope and accuracy: what it does NOT do
 

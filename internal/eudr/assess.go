@@ -205,6 +205,9 @@ func (r *Register) assessLot(add adder, lot Lot, today string) LotResult {
 	lr := LotResult{Lot: lot, Shapes: []Shape{}, Fingerprint: Fingerprint(lot)}
 
 	partyGaps(add, where+" supplier", lot.Supplier, "Art. 9(1)(e), 2023/1115")
+	if strings.TrimSpace(lot.Species) == "" {
+		add(Blocking, where, "Art. 9(1)(a), 2023/1115: for wood, the common name of the species and their full scientific name", "The tree species is not recorded: give its common and full scientific name, such as teak (Tectona grandis).")
+	}
 
 	if total, refs := r.Allocated(lot.ID, 0); total > lot.QtyMilli {
 		add(Blocking, where, "Art. 9(1)(d), 2023/1115", "Orders %s draw %s %s but the lot holds %s %s.", strings.Join(refs, ", "), total, lot.Unit, lot.QtyMilli, lot.Unit)
@@ -257,7 +260,7 @@ func (r *Register) assessLot(add adder, lot Lot, today string) LotResult {
 			add(Open, where, "Art. 9(1)(h), 2023/1115", "%s was valid until %s, before the harvest began on %s.", label, d.ValidUntil, lot.HarvestFrom)
 		}
 		if d.Issued != "" && lot.HarvestTo != "" && d.Issued > lot.HarvestTo && d.Area == "c" {
-			add(Open, where, "Art. 9(1)(h), 2023/1115", "%s was issued %s, after the harvest ended on %s: a harvesting permit dated after the felling needs explaining.", label, d.Issued, lot.HarvestTo)
+			add(Open, where, "Art. 9(1)(h), 2023/1115", "%s was issued %s, after the harvest ended on %s. That is usual for a transport paper such as a transit pass; if it is the felling or harvesting permit, the date needs explaining.", label, d.Issued, lot.HarvestTo)
 		}
 	}
 	if len(lot.Docs) == 0 {

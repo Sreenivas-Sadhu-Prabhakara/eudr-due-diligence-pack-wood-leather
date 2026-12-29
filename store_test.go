@@ -48,7 +48,8 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 
 func TestCutOffAndForeignFilesAreRefused(t *testing.T) {
 	dir := t.TempDir()
-	for name, body := range map[string]string{"cut.json": `{"lots": [`, "list.json": `[1,2]`, "blank.json": "  \n"} {
+	for name, body := range map[string]string{"cut.json": `{"lots": [`, "list.json": `[1,2]`, "blank.json": "  \n",
+		"other-tool.json": `{"format":"dti-ssf-ledger/v1","entries":[{"v":"ssf-ledger-entry-v1","seq":1}]}`, "bare.json": `{}`} {
 		path := filepath.Join(dir, name)
 		os.WriteFile(path, []byte(body), 0o600)
 		if _, err := OpenStore(path); err == nil {

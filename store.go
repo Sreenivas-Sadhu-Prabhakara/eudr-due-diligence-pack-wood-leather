@@ -48,12 +48,18 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new register. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
-	loaded := eudr.New()
+	loaded := &eudr.Register{}
 	if bytes.TrimSpace(raw)[0] != '{' {
 		return nil, fmt.Errorf("the data file %s is not a register this tool wrote: put your backup copy in its place", absolute)
 	}
-	if err := json.Unmarshal(raw, loaded); err != nil {
-		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	// Unknown fields refused: another tool's JSON file must not open as an empty register and then be overwritten.
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(loaded); err != nil {
+		return nil, fmt.Errorf("the data file %s is cut off or is not a register this tool wrote (%v): put your backup copy in its place, or point -data at the right file", absolute, err)
+	}
+	if loaded.NextID < 1 { // every file this tool saves carries nextId of 1 or more
+		return nil, fmt.Errorf("the data file %s holds no register this tool wrote: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
 	loaded.Normalise()
 	s.register = loaded

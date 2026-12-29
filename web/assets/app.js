@@ -462,7 +462,7 @@
     row("Removed: " + r.removed.map(function (h) { return h.code; }).join(", ") + "; bamboo, rattan and similar materials outside", "Tells leather, rattan, cane and bamboo exporters that no pack is needed.", find("2026/2102"));
     row("Cut-off date " + r.cutOff + " (Art. 2(13))", "Asked as a self-assessment question. The tool cannot check land cover.", find("2023/1115"));
     row("Geolocation: six decimals; a polygon for plots over 4 ha (Art. 2(28))", "Refuses to issue a pack with a point short of six decimals, or a plot over 4 ha given as a point.", find("2023/1115"));
-    row("Information to collect (Art. 9(1)(a) to (h))", "Each item that is missing is a blocking item.", find("2023/1115"));
+    row("Information to collect (Art. 9(1)(a) to (h))", "Each item the tool records (description, trade name, species, net mass, country, plots, harvest dates, supplier, buyer, legality papers) blocks the pack while missing. Point (g), that the wood is deforestation-free, is your own answer to a self-assessment question: the tool cannot check it.", find("2023/1115"));
     row("Duties apply from " + r.startGeneral + " (large and medium; micro and small for EU Timber Regulation products) or " + r.startMicroSmall + " (other micro and small)", "Chooses the date from the buyer's size and the product.", find("2025/2650"));
     row("India and the Philippines: low risk", "Prints the class with the list's date. Any other country reads \"not in this tool's data\".", find("2025/1093"));
     row("EU Timber Regulation Annex: 4414 and some 9403 wooden furniture codes", "Suggests the EU Timber Regulation answer for the start date. The buyer confirms it.", find("995/2010"));
