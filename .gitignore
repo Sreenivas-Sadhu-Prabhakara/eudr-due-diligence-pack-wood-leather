@@ -1,0 +1,19 @@
+# the built binary
+/eudr-due-diligence-pack-wood-leather
+/eudr-due-diligence-pack-wood-leather.exe
+
+# the register: supplier names, emails and plot locations, never commit it
+*-data.json
+*-data.json.tmp-*
+SIP-*.json
+SIP-*.geojson
+
+# scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

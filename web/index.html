@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>EUDR Supplier Information Pack for Wood Craft Exporters · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EUDR Supplier Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · wood goods to the EU · India and the Philippines</p>
+    <h1>EUDR supplier information pack for wood craft exporters</h1>
+    <p class="lede">Your EU buyer has to know where the wood in your frames, bowls, boxes and furniture grew, and that it was cut legally. Record each lot of wood with its plots and papers, link the lots to the order, and hand the buyer a pack they can use for their own due diligence statement.</p>
+    <div class="who">
+      <span class="pill">Wooden handicrafts, tableware, frames, furniture</span>
+      <span class="pill reg">Regulation (EU) 2023/1115 as amended</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="note scope-note"><strong>Leather, rattan, cane and bamboo goods do not need this pack.</strong> Delegated Regulation (EU) 2026/2102 took cattle leather out of the regulation from 18 September 2026 and states that bamboo, rattan and similar materials are outside it. Use <em>Is my product covered?</em> to check one product.</p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="scope" aria-pressed="true">Is my product covered?</button>
+    <button type="button" data-tab="lots" aria-pressed="false">Lots of wood</button>
+    <button type="button" data-tab="orders" aria-pressed="false">Export orders</button>
+    <button type="button" data-tab="pack" aria-pressed="false">Check and issue the pack</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Your details and the rules</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── scope ───────── -->
+  <section class="card panel" id="panel-scope">
+    <h2>Is my product covered?</h2>
+    <form id="scope-form" class="grid2">
+      <div class="field">
+        <label for="sc-material">What is it made of?</label>
+        <select id="sc-material" required>
+          <option value="">Choose…</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sc-hs">HS code <span class="hint">at least four digits, e.g. 4420.10</span></label>
+        <input type="text" id="sc-hs" inputmode="decimal" autocomplete="off" placeholder="4420.10">
+      </div>
+      <div class="field">
+        <label for="sc-size">Your EU buyer's size <span class="hint">the buyer's, not yours</span></label>
+        <select id="sc-size"></select>
+      </div>
+      <div class="field">
+        <label for="sc-eutr">Was the product under the EU Timber Regulation?</label>
+        <select id="sc-eutr">
+          <option value="">Suggest from the HS code</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unknown">Not known</option>
+        </select>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Check</button></div>
+    </form>
+    <div id="scope-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ───────── lots ───────── -->
+  <section class="card panel" id="panel-lots" hidden>
+    <h2>Lots of wood</h2>
+    <p class="hint">A lot is one batch of wood from one supplier. It carries the plots the trees grew on, the harvest dates, and references to the papers that show it was cut legally. The papers themselves stay in your files.</p>
+    <div id="lot-lookalikes"></div>
+    <div id="lot-list" class="cards"></div>
+    <p class="empty" id="lot-empty">No lots yet. Add the first one below.</p>
+
+    <h3 class="sub" id="lot-form-title">Add a lot</h3>
+    <form id="lot-form" novalidate>
+      <input type="hidden" id="lot-id" value="0">
+      <fieldset>
+        <legend>The lot</legend>
+        <div class="grid3">
+          <div class="field"><label for="lot-code">Lot code <span class="hint">no spaces</span></label><input type="text" id="lot-code" placeholder="L-014" autocomplete="off"></div>
+          <div class="field"><label for="lot-species">Species</label><input type="text" id="lot-species" placeholder="e.g. Tectona grandis (teak)"></div>
+          <div class="field"><label for="lot-unit">Measured in</label>
+            <select id="lot-unit"><option value="kg">kg</option><option value="m3">m³</option></select></div>
+          <div class="field"><label for="lot-qty">Quantity <span class="hint">up to 3 decimals</span></label><input type="text" id="lot-qty" inputmode="decimal" placeholder="1,250.5"></div>
+          <div class="field"><label for="lot-from">Harvest from</label><input type="date" id="lot-from"></div>
+          <div class="field"><label for="lot-to">Harvest to</label><input type="date" id="lot-to"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="lot-country">Country where the trees grew <span class="hint">two letters: IN, PH; if the timber was imported, its own country</span></label><input type="text" id="lot-country" maxlength="2" placeholder="IN" autocomplete="off"></div>
+          <div class="field"><label for="lot-region">State, province or district</label><input type="text" id="lot-region"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Who supplied it <span class="hint">Article 9(1)(e): name, postal address, email</span></legend>
+        <div class="grid2">
+          <div class="field"><label for="sup-name">Supplier name</label><input type="text" id="sup-name"></div>
+          <div class="field"><label for="sup-email">Email</label><input type="email" id="sup-email"></div>
+          <div class="field"><label for="sup-address">Postal address</label><input type="text" id="sup-address"></div>
+          <div class="field"><label for="sup-country">Supplier's country</label><input type="text" id="sup-country" maxlength="2" placeholder="IN"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Plots the wood grew on <span class="hint">Article 2(28): at least six decimals; over 4 ha needs the outline</span></legend>
+        <p class="hint">One point per line, latitude first: <code>12.971599, 77.594566</code>. For an outline, give each corner in order around the plot. A map app's "copy coordinates" gives this order.</p>
+        <div id="plots"></div>
+        <button class="btn ghost" type="button" id="add-plot">Add a plot</button>
+      </fieldset>
+      <fieldset>
+        <legend>Legality documents <span class="hint">Article 2(40): eight areas of law</span></legend>
+        <p class="hint">Record where each paper is kept, not the paper. Where an area does not apply, add a row, tick "does not apply" and write why.</p>
+        <div id="docs"></div>
+        <button class="btn ghost" type="button" id="add-doc">Add a document</button>
+      </fieldset>
+      <fieldset>
+        <legend>Your own risk self-assessment</legend>
+        <p class="hint">"No" is the answer your buyer hopes for. "Not known" and blank are printed in the pack as open items, never treated as "no".</p>
+        <div id="risk"></div>
+      </fieldset>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save lot</button>
+        <button class="btn ghost" type="button" id="lot-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── orders ───────── -->
+  <section class="card panel" id="panel-orders" hidden>
+    <h2>Export orders</h2>
+    <div id="order-list" class="cards"></div>
+    <p class="empty" id="order-empty">No orders yet.</p>
+
+    <h3 class="sub" id="order-form-title">Add an order</h3>
+    <form id="order-form" novalidate>
+      <input type="hidden" id="order-id" value="0">
+      <fieldset>
+        <legend>The order and the EU buyer</legend>
+        <div class="grid3">
+          <div class="field"><label for="ord-ref">Order reference</label><input type="text" id="ord-ref" placeholder="buyer's PO number"></div>
+          <div class="field"><label for="ord-ship">Ship date</label><input type="date" id="ord-ship"></div>
+          <div class="field"><label for="ord-size">Buyer's size</label><select id="ord-size"></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="buy-name">Buyer name</label><input type="text" id="buy-name"></div>
+          <div class="field"><label for="buy-email">Buyer email</label><input type="email" id="buy-email"></div>
+          <div class="field"><label for="buy-address">Buyer postal address</label><input type="text" id="buy-address"></div>
+          <div class="field"><label for="buy-country">Buyer country</label><input type="text" id="buy-country" maxlength="2" placeholder="DE"></div>
+          <div class="field"><label for="ord-eutr">Was the product under the EU Timber Regulation? <span class="hint">ask your buyer</span></label>
+            <select id="ord-eutr"><option value="unknown">Not known</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Products on the order</legend>
+        <p class="hint">For each product, how much wood went into it and which lots it came from: one row per lot, the lot code then the quantity in that lot's unit, e.g. <code>L-014 120.5</code>.</p>
+        <div id="lines"></div>
+        <button class="btn ghost" type="button" id="add-line">Add a product</button>
+      </fieldset>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save order</button>
+        <button class="btn ghost" type="button" id="order-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── pack ───────── -->
+  <section class="card panel" id="panel-pack" hidden>
+    <h2>Check and issue the pack</h2>
+    <div id="stale"></div>
+    <div class="field narrow">
+      <label for="pack-order">Order</label>
+      <select id="pack-order"><option value="">Choose an order…</option></select>
+    </div>
+    <div id="assessment"></div>
+    <div id="issue-box" hidden>
+      <label class="check"><input type="checkbox" id="issue-confirm"> I have read every open item above. They will be printed in the pack for my buyer.</label>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="issue">Issue the pack</button>
+        <button class="btn ghost" type="button" id="print-draft">Print the draft</button>
+      </div>
+    </div>
+
+    <h3 class="sub">Issued packs</h3>
+    <p class="hint">An issued pack is never changed. If a lot or an order changes afterwards, issue a new version: it names the one it replaces.</p>
+    <div id="pack-list" class="cards"></div>
+    <p class="empty" id="pack-empty">No pack issued yet.</p>
+    <p class="note" id="layout-note"></p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your details</h2>
+    <form id="exp-form" class="grid2" novalidate>
+      <div class="field"><label for="exp-name">Your business name</label><input type="text" id="exp-name"></div>
+      <div class="field"><label for="exp-email">Email</label><input type="email" id="exp-email"></div>
+      <div class="field"><label for="exp-address">Postal address</label><input type="text" id="exp-address"></div>
+      <div class="field"><label for="exp-country">Country</label><input type="text" id="exp-country" maxlength="2" placeholder="IN"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save your details</button></div>
+    </form>
+
+    <h3 class="sub">The rules this tool uses</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Rules and sources">
+      <table class="breakdown stack" id="rules-table">
+        <thead><tr><th>Rule</th><th>What the tool does with it</th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3 class="sub">Your data</h3>
+    <p class="hint">Everything is in one file on this computer, readable only by your own user account: <code id="data-path"></code>. It holds supplier names and emails and the locations of plots. Nothing is sent anywhere. Copy the file to back it up.</p>
+  </section>
+
+  <section id="pack-print" class="print-only" aria-hidden="true"></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence · not legal advice</span>
+    <span>Shipping for the first time? See the <a href="https://sreenivas-sadhu-prabhakara.github.io/first-export-documentation-kit/">First-Export Documentation Kit</a>.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>EUDR Supplier Information Pack for Wood Craft Exporters · Open MSME</title>
+<meta name="description" content="A free, offline tool for Indian and Philippine wood craft exporters: record each lot of wood with its plot geolocation and legality papers, link lots to the EU order, and hand the buyer an EU Deforestation Regulation supplier information pack. It also tells leather, rattan, cane and bamboo exporters that they are out of scope.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EUDR Supplier Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · wood goods to the EU · India and the Philippines</p>
+    <h1>EUDR supplier information pack for wood craft exporters</h1>
+    <p class="lede">From 30 December 2026 an EU buyer of wooden frames, tableware, boxes, ornaments and furniture must know where the wood grew and that it was cut legally. This tool helps the exporter collect those facts lot by lot and hand them over in one pack.</p>
+    <div class="who">
+      <span class="pill">Wooden handicrafts, tableware, frames, furniture</span>
+      <span class="pill reg">Regulation (EU) 2023/1115 · 2025/2650 · 2026/2102</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>First: are you in scope?</h2>
+    <p><strong>Leather, rattan, cane and bamboo goods are not.</strong> Commission Delegated Regulation (EU) 2026/2102 removed cattle hides, skins and leather (HS 4101, 4104, 4107) from the regulation on 18 September 2026. Finished leather goods were never listed. The same amendment states that products of bamboo, rattan and similar woody materials are outside it. If that is all you make, you do not need this pack. The tool's first tab says so, with the rule.</p>
+    <p>Wooden goods stay in: frames (4414), tableware and kitchenware (ex 4419), ornaments and boxes (ex 4420), other articles of wood (ex 4421) and wooden furniture (ex 9403). For any other HS code the tool says "not in this tool's list", not "not covered". Annex I lists more wood headings than these five.</p>
+
+    <h2>What it does</h2>
+    <ol class="steps">
+      <li><strong>Lots of wood.</strong> For each batch: the supplier's name, postal address and email, the country and region where the trees grew, species, quantity (kg or m³, exact to three decimals), harvest dates, every plot with its coordinates, and a reference to each legality paper, sorted into the eight areas of law in Article 2(40).</li>
+      <li><strong>Geolocation checks.</strong> At least six decimals (Article 2(28)). An outline, not a point, for a plot over 4 hectares. Latitude and longitude that look swapped. A point outside a rough box around India or the Philippines. An outline that crosses itself. A drawn area that differs from the recorded area by more than 25% (this tool's own check). A decimal comma is refused, never guessed.</li>
+      <li><strong>Orders.</strong> Each product line gets its HS code, material, net mass in kg and the wood used, drawn from named lots. A lot can never be drawn past its quantity across all orders. Wood with no lot behind it blocks the pack and says how much.</li>
+      <li><strong>Self-assessment.</strong> Six questions per lot: possible deforestation after 31 December 2020, mixing with wood of unknown origin, undocumented steps, third-party or indigenous claims, doubtful papers, sanctions. Blank and "not known" are open items, never a pass.</li>
+      <li><strong>The pack.</strong> While anything blocks, the pack is a draft. Once nothing does, and you confirm you have read the open items, it is issued with a reference (<code>SIP-0002-v1</code>) and a SHA-256 fingerprint. It is never changed afterwards. If a lot or order changes, the tool names the pack that now holds old values, and you issue a new version that names the one it replaces. You can print it, download it as JSON, and download the plots as a GeoJSON file.</li>
+    </ol>
+
+    <h2>What the pack is, and is not</h2>
+    <p>It is a <strong>supplier information pack</strong> for your EU buyer, the "operator". It is <strong>not a due diligence statement</strong>. In most craft sales the EU buyer files that statement in the EU Information System, using facts like these. The tool checks that the facts are recorded and hang together. It cannot see the land, so it never says the wood is deforestation-free, legal or compliant.</p>
+    <p class="note">The GeoJSON file uses <strong>this tool's own working layout</strong>: GeoJSON (RFC 7946, WGS 84, longitude before latitude) with property names chosen by the tool. It is not the EU Information System's published format. Check it against the current EU specification before it is uploaded.</p>
+
+    <h2>When your buyer's duties start</h2>
+    <p>The date depends on the <em>buyer's</em> size and the product, not on yours. Large and medium operators: 30 December 2026. Micro and small operators: 30 June 2027, except for products the old EU Timber Regulation already covered (frames under 4414, some wooden furniture codes under 9403), where the date is 30 December 2026. When the buyer's size or the EU Timber Regulation answer is not known, the tool shows the earlier date and says why.</p>
+    <p>India and the Philippines are on the Commission's low-risk list (Implementing Regulation (EU) 2025/1093). That lets the buyer use simplified due diligence, but the plot locations still have to be collected. Timber imported into India or the Philippines from a third country takes the class of the country where it grew. The tool holds no class for other countries and says so.</p>
+
+    <h2>Worked example (made up)</h2>
+    <p>Every name and number here is invented. Do not copy them.</p>
+    <p>Lot <code>L-014</code>: 1,250.5 kg of teak, harvested 1 to 30 November 2025, from two plots. Khasra 101 is 1.2 ha, so one point is enough: <code>29.964512, 77.546310</code>. Khasra 207 is recorded as 5.5 ha, so it needs an outline of four corners: 29.950000 to 29.952000 north, 77.500000 to 77.502300 east.</p>
+    <p>By hand: 1 degree on the WGS 84 sphere is 6,378,137 × π / 180 = 111,319.49 m. The north–south side is 0.002 × 111,319.49 = 222.64 m. The east–west side is 0.0023 × 111,319.49 × cos 29.951° = 256.03 × 0.86627 = 221.80 m. The area is 222.64 × 221.80 = 49,381 m², or 4.94 ha. The tool shows "about 4.94 ha drawn". That is within 25% of the 5.5 ha recorded, so there is no warning.</p>
+    <p>Order <code>PO-2026-118</code> to a small German buyer: 600 carved teak boxes (HS 4420.90, net mass 300 kg) using 400 kg of wood, and a rattan chair (HS 9401.52). The rattan chair is left out of the pack as not covered. If the boxes are recorded as using 450 kg of wood but only 400 kg is drawn from L-014, the tool blocks the pack: "50 kg has no plot behind it". At 400 kg it is ready. The lot then shows 1,250.5 − 400 = 850.5 kg still free. The buyer's duties start 30 June 2027, because heading 4420 was not in the EU Timber Regulation Annex.</p>
+
+    <h2>Install and run</h2>
+<pre tabindex="0"># needs Go 1.25 or later; standard library only
+git clone https://github.com/sreenivas-sadhu-prabhakara/eudr-due-diligence-pack-wood-leather
+cd eudr-due-diligence-pack-wood-leather
+go build
+./eudr-due-diligence-pack-wood-leather -addr 127.0.0.1:8080 -data ./eudr-due-diligence-pack-wood-leather-data.json
+# then open http://127.0.0.1:8080</pre>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file on your computer, written so that a crash leaves the previous good copy, and readable only by your own user account (file mode 0600). It holds supplier names and emails and the locations of plots. Nothing is sent anywhere. The tool makes no network call. Downloaded files are named only by pack reference. An empty or cut-off data file is refused at start-up, so damage never shows up as an empty register.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not file anything, and it does not produce the EU due diligence statement.</li>
+      <li>It does not check satellite imagery or forest maps. Whether a plot was deforested after 2020 is your answer, with your evidence.</li>
+      <li>It does not judge whether a legality paper is genuine or enough. It records where it is kept and flags dates that do not fit the harvest.</li>
+      <li>It does not convert between kg and m³, or from cubic feet.</li>
+      <li>It does not check CITES (for example for rosewood) or the US Lacey Act.</li>
+      <li>It does not settle how a product mixing wood with rattan, cane or leather is treated. It keeps such a product in the pack and tells you to ask your buyer.</li>
+    </ul>
+
+    <h2>Related tools</h2>
+    <p>Shipping for the first time? The <a href="https://sreenivas-sadhu-prabhakara.github.io/first-export-documentation-kit/">First-Export Documentation Kit</a> covers the rest of the export paperwork.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of Open MSME · MIT licence · not legal advice</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    <span><a href="https://github.com/sreenivas-sadhu-prabhakara/eudr-due-diligence-pack-wood-leather">Source code</a></span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>
